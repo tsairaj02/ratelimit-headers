@@ -42,3 +42,13 @@ export interface NormalizeOptions {
   /** Current time. Defaults to `new Date()`. Mainly useful for tests. */
   now?: Date;
 }
+
+/**
+ * INTERNAL (not exported from index.ts).
+ * What a provider parser returns. `provider` and `retryAfterMs` are added later
+ * by normalizeRateLimit().
+ */
+export type RateLimitFields = Pick<
+  RateLimitResult,
+  "limit" | "remaining" | "resetAt"
+>;
