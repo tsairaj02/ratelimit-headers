@@ -14,5 +14,11 @@
     "openai",
     "anthropic",
     "github"
-  ]
+  ],
+  "devDependencies": {
+    "typescript": "5.9"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
 }
