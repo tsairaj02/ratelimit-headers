@@ -16,9 +16,13 @@
     "github"
   ],
   "devDependencies": {
-    "typescript": "5.9"
+    "@types/node": "^22.20.4",
+    "typescript": "5.9",
+    "vitest": "^5.0.1"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
   }
 }
