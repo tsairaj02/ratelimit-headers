@@ -1,4 +1,9 @@
-/** Which API's header format we recognized. */
+/**
+ * Which header format we recognized.
+ * "github" means GitHub-style `x-ratelimit-*` headers (many other APIs use them too).
+ * "standard" means only the standard `Retry-After` header was found.
+ */
+
 export type RateLimitProvider =
   | "github"
   | "openai"
