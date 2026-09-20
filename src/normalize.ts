@@ -61,14 +61,16 @@ function computeRetryAfterMs(
 /**
  * Reads rate-limit headers from an HTTP response and returns them in one
  * consistent shape. Anything that is missing or invalid is `undefined`.
+ * Missing headers (`undefined` or `null`) are treated as "no headers".
  */
 export function normalizeRateLimit(
-  headers: HeadersInput,
+  headers: HeadersInput | null | undefined,
   options: NormalizeOptions = {},
 ): RateLimitResult {
+  const source: HeadersInput = headers ?? {};
   const now = resolveNow(options);
-  const provider = detectProvider(headers);
-  const fields = parseFields(provider, headers, now);
-  const retryAfterMs = computeRetryAfterMs(headers, fields, now);
+  const provider = detectProvider(source);
+  const fields = parseFields(provider, source, now);
+  const retryAfterMs = computeRetryAfterMs(source, fields, now);
   return { provider, ...fields, retryAfterMs };
 }

@@ -16,11 +16,12 @@ export interface HeadersLike {
   get(name: string): string | null;
 }
 
-/** A plain object of headers, like the ones Node.js or axios give you. */
-export type HeadersRecord = Record<
-  string,
-  string | readonly string[] | undefined
->;
+/**
+ * A plain object of headers, like the ones Node.js or axios give you.
+ * Values are usually strings, but numbers and arrays are read too.
+ * Anything else (booleans, null, objects) is ignored.
+ */
+export type HeadersRecord = Record<string, unknown>;
 
 /** What the user can pass in. */
 export type HeadersInput = HeadersLike | HeadersRecord;

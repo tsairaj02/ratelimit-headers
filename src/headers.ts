@@ -5,14 +5,24 @@ function isHeadersLike(input: HeadersInput): input is HeadersLike {
   return typeof (input as { get?: unknown }).get === "function";
 }
 
-/** Turns any raw header value into a trimmed string, or undefined if empty. */
-function cleanValue(
-  value: string | readonly string[] | null | undefined,
-): string | undefined {
-  if (value === null || value === undefined) return undefined;
-  const text = typeof value === "string" ? value : value.join(", ");
-  const trimmed = text.trim();
-  return trimmed === "" ? undefined : trimmed;
+/** A string or a finite number becomes text. Anything else gives undefined. */
+function scalarToText(value: unknown): string | undefined {
+  if (typeof value === "string") return value;
+  if (typeof value === "number" && Number.isFinite(value)) return String(value);
+  return undefined;
+}
+
+/**
+ * Turns any raw header value (or list of values) into one trimmed string.
+ * Blank and unusable parts are dropped. Returns undefined if nothing is left.
+ */
+function cleanValue(value: unknown): string | undefined {
+  const parts: readonly unknown[] = Array.isArray(value) ? value : [value];
+  const texts = parts.flatMap((part) => {
+    const text = scalarToText(part)?.trim();
+    return text === undefined || text === "" ? [] : [text];
+  });
+  return texts.length === 0 ? undefined : texts.join(", ");
 }
 
 /** Case-insensitive lookup in a plain object of headers. */
@@ -31,12 +41,14 @@ function getFromRecord(
 
 /**
  * Reads one header value, ignoring case.
- * Returns undefined if the header is missing or empty.
+ * Returns undefined if the header is missing or unusable.
  */
 export function getHeader(
   headers: HeadersInput,
   name: string,
 ): string | undefined {
+  // TypeScript forbids this, but plain JavaScript callers can pass undefined or null.
+  if (typeof headers !== "object" || headers === null) return undefined;
   if (isHeadersLike(headers)) return cleanValue(headers.get(name));
   return getFromRecord(headers, name.toLowerCase());
 }
