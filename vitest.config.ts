@@ -1,0 +1,19 @@
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  test: {
+    coverage: {
+      provider: "v8",
+      include: ["src/**/*.ts"],
+      // types.ts has no runtime code; index.ts only re-exports (checked in index.test.ts).
+      exclude: ["src/types.ts", "src/index.ts"],
+      reporter: ["text", "html"],
+      thresholds: {
+        statements: 100,
+        branches: 100,
+        functions: 100,
+        lines: 100,
+      },
+    },
+  },
+});
