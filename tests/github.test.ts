@@ -85,9 +85,16 @@ describe("parseGithub", () => {
     });
   });
 
-  it("returns undefined for a reset value that is too large", () => {
+  it("returns undefined for a reset value too large to be a number", () => {
     expect(
       parseGithub({ "x-ratelimit-reset": "9".repeat(400) }).resetAt,
+    ).toBeUndefined();
+  });
+
+  it("returns undefined for a reset value beyond the Date range", () => {
+    // A valid whole number, but 9,000,000,000,000 seconds is past the last date JavaScript supports.
+    expect(
+      parseGithub({ "x-ratelimit-reset": "9000000000000" }).resetAt,
     ).toBeUndefined();
   });
 
