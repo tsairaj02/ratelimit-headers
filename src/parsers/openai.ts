@@ -3,21 +3,15 @@ import type { HeadersInput, RateLimitFields } from "../types";
 import { parseCount } from "./numbers";
 
 const FULL_DURATION = /^(?:\d+(?:\.\d+)?(?:ms|h|m|s))+$/;
-const DURATION_PART = /(\d+(?:\.\d+)?)(ms|h|m|s)/g;
+const DURATION_PART = /\d+(?:\.\d+)?(?:ms|h|m|s)/g;
 
-function unitToMs(unit: string): number | undefined {
-  switch (unit) {
-    case "h":
-      return 3_600_000;
-    case "m":
-      return 60_000;
-    case "s":
-      return 1_000;
-    case "ms":
-      return 1;
-    default:
-      return undefined;
-  }
+/** "5.013s" -> 5013, "2m" -> 120000. Only call this with a valid part. */
+function partToMs(part: string): number {
+  const amount = Number.parseFloat(part);
+  if (part.endsWith("ms")) return amount;
+  if (part.endsWith("h")) return amount * 3_600_000;
+  if (part.endsWith("m")) return amount * 60_000;
+  return amount * 1_000; // the only unit left is "s"
 }
 
 /**
@@ -29,11 +23,7 @@ export function parseDurationMs(value: string | undefined): number | undefined {
 
   let total = 0;
   for (const match of value.matchAll(DURATION_PART)) {
-    const [, amount, unit] = match;
-    if (amount === undefined || unit === undefined) return undefined;
-    const factor = unitToMs(unit);
-    if (factor === undefined) return undefined;
-    total += Number(amount) * factor;
+    total += partToMs(match[0]);
   }
 
   const rounded = Math.round(total);
