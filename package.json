@@ -3,7 +3,6 @@
   "version": "0.0.0",
   "description": "Normalize HTTP rate-limit headers from GitHub, OpenAI, Anthropic and the standard Retry-After header into one consistent result.",
   "type": "module",
-  "private": true,
   "license": "MIT",
   "author": "Sairaj Thota",
   "repository": {
