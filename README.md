@@ -42,7 +42,7 @@ Handling all of them means one parser per API. This package does it once, so you
 npm install ratelimit-headers
 ```
 
-It uses no Node.js-specific APIs, so it should also work in browsers and other modern runtimes. So far it is tested on Node.js 22 and 24.
+It works with both `import` and `require`, and uses no Node.js-specific APIs, so it should also work in browsers and other modern runtimes. The built package is tested on Node.js 18, 20, 22 and 24.
 
 ## Usage
 
